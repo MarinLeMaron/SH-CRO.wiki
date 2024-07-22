@@ -16,6 +16,19 @@ window._stsp.push({
     'selector':'button.btn--primary',
     'event':'clickOnMainCTA'
 });
+## Multiple click tracking
+Deze code zorgt ervoor dat je de clicks op verschillende elementen kan tracken.
+``` Javascript
+window._stsp = window._stsp || [];
+window._stsp.push({
+    'selector':'button.btn--primary',
+    'event':'clickOnMainCTA'
+});
+window._stsp.push({
+    'selector':'button.btn--secondary',
+    'event':'clickOnSecondCTA'
+});
+
 ```
 ## Handige attributes met uitleg
 In de tabel hieronder vind je veel gebruikte attributes met hun uitleg
