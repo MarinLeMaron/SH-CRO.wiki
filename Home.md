@@ -10,7 +10,7 @@ window._stsp.push({
 
 ## Click tracking
 Deze code zorgt ervoor dat je de clicks op een element kan tracken.
-```
+``` Javascript
 window._stsp = window._stsp || [];
 window._stsp.push({
     'selector':'button.btn--primary',
@@ -22,7 +22,7 @@ Event (verplicht): is de naam van het event die je vervolgens in de metric plaat
 Selector (Optional): De CSS selector voor het element, je kan parents er ook in verwerken. Meerdere selectors zijn mogelijk doormiddel van een komma.
 
 ## Optional attributes
-```
+``` Javascript
 {
     'event':'clickOnMainCTA'            // Name for the event to be send to STSP                       * Required
     'selector':'button.btn--primary',   // Selector for the event listener                               Optional
