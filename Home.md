@@ -21,6 +21,13 @@ window._stsp.push({
 Event (verplicht): is de naam van het event die je vervolgens in de metric plaatst, zorg dat deze uniek is.
 Selector (Optional): De CSS selector voor het element, je kan parents er ook in verwerken. Meerdere selectors zijn mogelijk doormiddel van een komma.
 
+
+| Command | Description | use |
+| --- | --- |
+| `'event':'clickOnMainCTA'` | Event naam die je in een metric kan gebruiken | Required |
+| `'selector':'button.btn--primary'` | CSS selector, deze kan je uitbreiden met CSS parents, daarbij kan je meerdere elementen targetten doormiddel van de komma. | Optional |
+
+
 ## Optional attributes
 ``` Javascript
 {
