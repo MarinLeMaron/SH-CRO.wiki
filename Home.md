@@ -1,9 +1,9 @@
 ## Basic tracking
 Dit is de standaard verplichte code die je nodig hebt om event tracking actief te krijgen.
-> window._stsp = window._stsp || [];
-> window._stsp.push({
->     'event':'clickOnMainCTA'
-> });
+> > > > window._stsp = window._stsp || [];
+> > > > window._stsp.push({
+> > > >     'event':'clickOnMainCTA'
+> > > > });
 
 ## Click tracking
 Deze code zorgt ervoor dat je de clicks op een element kan tracken.
