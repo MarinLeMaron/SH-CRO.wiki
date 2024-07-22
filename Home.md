@@ -16,6 +16,7 @@ window._stsp.push({
     'selector':'button.btn--primary',
     'event':'clickOnMainCTA'
 });
+```
 ## Multiple click tracking
 Deze code zorgt ervoor dat je de clicks op verschillende elementen kan tracken.
 ``` Javascript
