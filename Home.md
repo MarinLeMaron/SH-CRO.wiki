@@ -33,7 +33,7 @@ window._stsp.push({
 ```
 ## Enumerate
 
-Enumarate is handig voor als je meerdere element wil tracken zoals in een list item. Hierdoor geeft Sitespect alle elementen een nummer zodat je kan herkennen.
+Enumarate is handig voor als je meerdere element wil tracken zoals in een list item. Hierdoor geeft Sitespect alle elementen een nummer zodat je ze kan herkennen.
 
 ``` Javascript
 window._stsp.push({
