@@ -18,6 +18,7 @@ window._stsp.push({
 });
 ```
 ## Handige attributes met uitleg
+In de tabel hieronder vind je veel gebruikte attributes met hun uitleg
 
 | Command | Description | use |
 | --- | --- | --- |
