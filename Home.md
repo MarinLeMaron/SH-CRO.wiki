@@ -26,6 +26,18 @@ In de tabel hieronder vind je veel gebruikte attributes met hun uitleg
 | `'selector':'button.btn--primary'` | CSS selector, deze kan je uitbreiden met CSS parents, daarbij kan je meerdere elementen targetten doormiddel van de komma. | Optional |
 | `'enumerate': true,` | Geeft het element een nummer, hierdoor kan je met meerdere elmenten weten welke getriggerd werd | Optional |
 
+## Enumerate
+
+Enumarate is handig voor als je meerdere element wil tracken zoals in een list item. Hierdoor geeft Sitespect alle elementen een nummer zodat je kan herkennen.
+
+``` Javascript
+window._stsp.push({
+    'selector':'.header-usps li',
+    'event': 'USP-click',
+    'enumerate':true,
+});
+```
+
 
 ## Optional attributes
 ``` Javascript
