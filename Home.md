@@ -52,6 +52,18 @@ window._stsp.push({
 });
 ```
 
+## URL mee geven
+
+Je kunt ook de URL van de click meegeven, dit is handig als je op verschillende pagina's een click wil tracken, en daarbij ook de pagina wil weten.
+
+``` Javascript
+window._stsp.push({
+    'selector':'.header-usps li',
+    'event': 'USP-click',
+    'enumerate':true,
+    'url': document.location.pathname
+});
+```
 
 ## Optional attributes
 ``` Javascript
