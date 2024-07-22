@@ -23,7 +23,7 @@ Selector (Optional): De CSS selector voor het element, je kan parents er ook in 
 
 
 | Command | Description | use |
-| --- | --- |
+| --- | --- | --- |
 | `'event':'clickOnMainCTA'` | Event naam die je in een metric kan gebruiken | Required |
 | `'selector':'button.btn--primary'` | CSS selector, deze kan je uitbreiden met CSS parents, daarbij kan je meerdere elementen targetten doormiddel van de komma. | Optional |
 
