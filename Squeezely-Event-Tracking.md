@@ -1,5 +1,5 @@
 # Custom Event tracking
-Als je bepaalde data uit een formulier wil versturen naar SQZLY moet je gebruik maken van een Event push. Dit lijkt heel erg op de Event tracking van Sitespect, maar er is iets meer code nodig als je variable data wil versturen.
+Met Squeezely kun je data verzamelen, als je custom data wil verzamelen die de klant invult kun je dit doen met een custom event. Dit lijkt heel erg op de Event tracking van Sitespect, maar er is iets meer code nodig als je variable data wil versturen.
 
 ``` Javascript
 const DatumSendButton = document.querySelector('.sqzly-form-submit');
@@ -16,4 +16,6 @@ DatumSendButton.addEventListener("click", (e) => {
 });
 ```
 
-In dit voorbeeld triggeren
+In dit voorbeeld plaatsen we een Javascript EventListener op de button in de squeezely personalisatie. Zodra de klant het formulier heeft ingevuld en hij op de button klikt maken we een nieuwe variable aan die de input van de klant uitleest en opslaat. Vervolgens triggeren we een nieuwe event push. In de code zeggen we dat hij een `"event"` moet versturen met de naam `"GeboorteDatumEvent"` vervolgens sturen we ook een variable genaamd `"birthdate"` deze variable vullen we met de variable die we hierboven eerst uitlezen.
+
+Hierdoor versturen we een event met de geboortedatum van de klant naar SQZLY
