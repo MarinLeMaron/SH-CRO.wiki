@@ -81,3 +81,8 @@ In de tabel hieronder vind je veel gebruikte attributes met hun uitleg
     }
 }
 ```
+
+## Check of metric werkt
+
+Zodra je de eventrack en metric heb aangemaakt, voeg je de metric toe aan je experiment. In de preview open je de devtools > Network. Activeer je eventrack door op het geselecteerde element te klikken. Zoek vervolgens in de Network tab je eventtrack op, selecteer deze en bekijk de header output.
+Zoek naar `sitespect-info: AC:Y|PV:2|VR:0|MC:2|VC:6|CT:0|M:1|V:0|C:0` Vervolgens kijk je op de `M:1` is, als dit `M:0` is dan komt de eventrack niet bij een metric aan (of je hebt deze niet geactiveerde in het experiment. 
