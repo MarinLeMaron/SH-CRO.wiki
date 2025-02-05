@@ -86,3 +86,48 @@ In de tabel hieronder vind je veel gebruikte attributes met hun uitleg
 
 Zodra je de eventrack en metric heb aangemaakt, voeg je de metric toe aan je experiment. In de preview open je de devtools > Network. Activeer je eventrack door op het geselecteerde element te klikken. Zoek vervolgens in de Network tab je eventtrack op, selecteer deze en bekijk de header output.
 Zoek naar `sitespect-info: AC:Y|PV:2|VR:0|MC:2|VC:6|CT:0|M:1|V:0|C:0` Vervolgens kijk je op de `M:1` is, als dit `M:0` is dan komt de eventrack niet bij een metric aan (of je hebt deze niet geactiveerde in het experiment. 
+
+## Custom Value Capture
+Soms is een click event niet genoeg, en wil je specifieke data weten. Daarvoor kun je Custom Value Capture gebruiken. In het voorbeeld hieronder capture ik de gebruikte kortingscode en stuur ik die mee met een custom event. Het is belangrijk als een event niet verstuurd wordt om te controleren of de metric in Sitespect goed is ingesteld.
+
+### Capture value instellen
+Zorg dat de capture value goed is ingesteld zoals voor het voorbeeld hieronder zou dit de REGEX zijn: GebruikteCode=([^&]+)
+We pakken alles na 'GebruikteCode=' tot de '&'. 
+
+Voor het voorbeeld was dit de eventtrack data: /__ssobj/track?event=KortingsCodeError2&GebruikteCode=TEST&x=83475016-1
+Dus we pakken alleen 'TEST'
+
+``` Javascript
+setTimeout(() => {
+    const kortingMeldingSuccess = document.querySelector('.customer-logged-in .message-success.success.message div')?.innerText;
+    const kortingSuccessTekst = kortingMeldingSuccess?.includes('korting');
+
+    const kortingMeldingError = document.querySelector('.customer-logged-in .message-error.error.message div')?.innerText;
+    const kortingErrorTekst = kortingMeldingError?.includes('korting');
+
+    if (kortingSuccessTekst && kortingMeldingSuccess) {
+        window._stsp = window._stsp || [];
+        window._stsp.push({
+            'event': 'KortingsCodeSuccess',
+            'GebruikteCode': function ($node, event) {
+                console.log(kortingMeldingSuccess); // Debugging: check of de juiste string wordt gebruikt
+                const kortingsCodeMatchSuccess = kortingMeldingSuccess.match(/"([^"]+)"/); // Zoek in de string, niet de boolean!
+                    return kortingsCodeMatchSuccess[1];
+                }
+            })
+        } else if (kortingErrorTekst && kortingMeldingError){
+            window._stsp = window._stsp || [];
+            window._stsp.push({
+                'event': 'KortingsCodeError',
+                'GebruikteCode': function ($node, event) {
+                    console.log(kortingMeldingError); // Debugging: check of de juiste string wordt gebruikt
+                    const kortingsCodeMatchError = kortingMeldingError.match(/"([^"]+)"/); // Zoek in de string, niet de boolean!
+                        return kortingsCodeMatchError[1];
+                    }
+                })
+        } else {
+            return;
+        }
+}, 2100);
+
+```
